@@ -10,7 +10,8 @@ Upload any PDF → ask natural-language questions → get accurate answers with 
 No OpenAI API key. No paid services. Runs entirely on your machine.
 
 ## Home Page
-<img width="1366" height="728" alt="2" src="https://github.com/user-attachments/assets/816ca1f5-d8fe-4b00-abfb-42efb734f9ef" />
+<img width="1366" height="692" alt="2" src="https://github.com/user-attachments/assets/194f4203-baa6-45c5-becc-5bbd5ed5f8f7" />
+
 
 ##Working 
 <img width="1366" height="692" alt="1" src="https://github.com/user-attachments/assets/7f4891c1-3b6c-4f88-9597-b280e32d90ff" />
