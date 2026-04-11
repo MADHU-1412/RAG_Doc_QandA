@@ -1,164 +1,76 @@
-# 🧠 DocMind — RAG Document Q&A Chatbot
+# 🧠 Adaptive AI System — Smart Document Q&A
 
-> *"I built a system that chunks documents, embeds them with open-source models,
-> stores vectors in FAISS, and retrieves context to answer questions accurately."*
+> *"An adaptive, offline Document Intelligence Engine that answers queries, visualizes insights, and optimizes its own retrieval architecture through continuous experimentation."*
 
 ## ✨ What This Does
 
-Upload any PDF → ask natural-language questions → get accurate answers with source citations.
+Upload any PDF → ask natural-language questions → provide feedback → view experimentation metrics.
 
-No OpenAI API key. No paid services. Runs entirely on your machine.
+This is a comprehensive, local **Retrieval-Augmented Generation (RAG)** platform designed from a **Data Science perspective**. It not only retrieves accurate contextual answers but actively logs performance, allowing you to seamlessly experiment with vector chunking metrics, track model latencies, and analyze user feedback to optimize response precision over time. 
 
-## Home Page
-<img width="1366" height="692" alt="2" src="https://github.com/user-attachments/assets/194f4203-baa6-45c5-becc-5bbd5ed5f8f7" />
-
-
-##Working 
-<img width="1366" height="692" alt="1" src="https://github.com/user-attachments/assets/7f4891c1-3b6c-4f88-9597-b280e32d90ff" />
-
+No OpenAI API key required. Runs entirely on your machine avoiding data privacy leaks.
 
 ---
 
-## 🏗️ Architecture
+## 🎨 Core Data Science Features
 
-```
-PDF Upload
-    │
-    ▼
-PyPDFLoader  →  RecursiveCharacterTextSplitter
-                  chunk_size=800, overlap=150
-    │
-    ▼
-HuggingFace Embeddings
-  model: all-MiniLM-L6-v2  (384-dim, ~80MB, CPU-fast)
-    │
-    ▼
-FAISS Vector Index  ──────────────────────────────┐
-  - Cosine similarity search                      │
-  - MMR retrieval (diversity-aware, top-5 chunks) │
-    │                                             │
-    ▼                                             │
-Prompt Template                                   │
-  + Chat History (last 3 turns)                   │
-  + Retrieved Context  ◄────────────────────────--┘
-    │
-    ▼
-Ollama LLM  (local, private)
-  Supported: llama3.2, mistral, phi3, gemma2
-    │
-    ▼
-Streamed Answer  +  Source Attribution
-```
+- **📊 Fully-Featured Analytics Dashboard:** Tracks current average request latency, system success rates, and user-feedback response accuracy natively.
+- **🧪 Hyperparameter Experiment Platform:** Change algorithm properties on the fly. Tune `Chunk Size`, `Chunk Overlap`, and `Retrieval Top-K` thresholds live via sliders. The Vector DB seamlessly rebuilds to let you instantly compare results.
+- **🔄 Human-in-the-Loop Feedback:** Every generated response triggers a feedback metric (👍/👎) to quantify precision over time. 
+- **📈 Plotly Visualizations & EDA:** Interactive graphs representing document length (EDA), Failure-Case Analysis matrices (identifying hallucinations), and Boxplots tracking Latency vs. Retrieval Top-K tradeoffs.
+- **🧠 Local LLM & Embeddings:** Embeds local vector spaces using HuggingFace's lightweight CPU models (e.g. `all-MiniLM-L6-v2`) and powers responses via offline Ollama models (Llama 3.2, Mistral).
 
 ---
 
-## 🚀 Quick Start
-
-
-## 🧩 Tech Stack
+## 🏗️ Architecture Stack
 
 | Component | Technology | Why |
 |-----------|-----------|-----|
-| **UI** | Streamlit | Rapid prototyping, chat interface |
-| **PDF Parsing** | PyPDF (LangChain) | Reliable page-by-page extraction |
-| **Chunking** | RecursiveCharacterTextSplitter | Preserves sentence context |
-| **Embeddings** | `all-MiniLM-L6-v2` (HuggingFace) | Fast, accurate, ~80MB, CPU-only |
-| **Vector Store** | FAISS (CPU) | Sub-millisecond similarity search |
-| **Retrieval** | MMR (Maximal Marginal Relevance) | Diverse, non-redundant chunks |
-| **LLM** | Ollama (local) | Private, free, no API key |
-| **Chaining** | LangChain | Prompt management, memory |
+| **UI & Dashboards** | Streamlit + Plotly | Reactive interface, dynamic parameter tuning, data visualizations |
+| **PDF Parsing** | PyPDF | Reliable page-by-page extraction |
+| **Chunking** | LangChain RecursiveSplitter | Preserves semantic sentence context |
+| **Embeddings** | HuggingFace Sentence Transformers | Fast, dense vector mappings on CPU |
+| **Vector Index** | FAISS | Ultra-fast similarity search |
+| **Data Logging** | SQLite + Pandas | Persistent query, latency, and feedback tracking for DS evaluation |
+| **Language Model** | Ollama (Local) | Secure, offline generative answers |
 
 ---
 
-## 📂 Project Structure
+## 🚀 Quick Start (Local Deployment)
 
-```
-rag-chatbot/
-├── app.py            # Streamlit UI & chat logic
-├── rag_engine.py     # Core RAG pipeline
-├── requirements.txt  # Dependencies
-├── setup.sh          # One-command setup
-├── README.md
-└── faiss_indices/    # Auto-created: persisted vector indices
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
 ```
 
----
-
-## 💡 Key Concepts Demonstrated
-
-### Embeddings
-Dense vector representations of text. Similar meaning → similar vectors.
-`all-MiniLM-L6-v2` maps any text to a 384-dimensional float vector in ~2ms on CPU.
-
-### Vector Database (FAISS)
-Facebook AI Similarity Search — an in-memory index for fast nearest-neighbor lookup
-across millions of vectors. Here we use it to find the most relevant document chunks
-for any query.
-
-### Chunking Strategy
-Documents are split into 800-token chunks with 150-token overlap so no sentence is
-split across a chunk boundary, preserving context.
-
-### MMR Retrieval
-Maximal Marginal Relevance balances relevance *and* diversity — avoiding 5 nearly
-identical chunks and instead surfacing different angles of the answer.
-
-### RAG Chain
-Retrieved chunks + user question + conversation history are assembled into a
-structured prompt and sent to the LLM, which answers only from the provided context.
-
----
-
-## 🎨 Features
-
-- **Multi-PDF** — upload and query across multiple documents simultaneously
-- **Source attribution** — every answer shows which page/document it came from
-- **Chat history** — multi-turn conversations with context memory
-- **Retrieval-only mode** — works without any LLM (just shows best matching chunks)
-- **Persistent index** — FAISS index saved to disk, survives restarts
-- **Stats panel** — chunk counts, processing times, document metadata
-
----
-
-## 🔧 Configuration
-
-Edit `rag_engine.py` to tune:
-
-```python
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"  # swap for larger model
-CHUNK_SIZE      = 800    # tokens per chunk
-CHUNK_OVERLAP   = 150    # overlap between chunks
-RETRIEVAL_K     = 5      # chunks retrieved per query
+### 2. Install & Run Ollama (for generation)
+You need Ollama running in the background to handle the local LLM generation. 
+```bash
+# On Mac/Linux/Windows WSL
+ollama run llama3.2
 ```
 
-Alternative embedding models (better accuracy, slower):
-- `sentence-transformers/all-mpnet-base-v2` — 768-dim, more accurate
-- `BAAI/bge-large-en-v1.5` — state-of-the-art retrieval
-- `nomic-ai/nomic-embed-text-v1` — long context (8192 tokens)
+### 3. Launch the Dashboard
+```bash
+streamlit run app.py
+```
+
+### 4. Experiment!
+- Navigate to the **💬 Chat & Review** tab to upload PDFs and ask questions. Ensure you click the 👍/👎 buttons to feed the validation metrics.
+- Navigate to the **🧪 Experiments** tab to rebuild the FAISS index with larger chunks or different Embedding models.
+- Navigate to the **📊 Analytics Dashboard** to observe how testing hyperparameters impacts query latencies and answer relevance overall.
 
 ---
 
-## 📊 Performance
+## ☁️ Cloud Deployment Note (Streamlit Cloud)
 
-| Metric | Value |
-|--------|-------|
-| Embedding speed | ~500 chunks/sec (CPU) |
-| FAISS query latency | < 5ms |
-| End-to-end (no LLM) | ~200ms |
-| End-to-end (Ollama llama3.2) | 3–10s |
-| Memory per 100-page PDF | ~50MB |
+The code is prepared for deployment to Streamlit Community Cloud out-of-the-box.
+* **Important Note:** Streamlit Cloud containers do not run background LLM services like Ollama. If deployed directly to the web, the app dynamically degrades into a **"Retrieval-Only"** mode. It will accurately search your documents, parse exact quotes, and provide citations, but will skip generative syntheses. 
 
 ---
 
-## 🗺️ Roadmap
+## 💡 Engine Mechanics
 
-- [ ] ChromaDB persistent backend (alternative to FAISS)
-- [ ] Re-ranking with cross-encoder
-- [ ] Multi-modal: image extraction from PDFs
-- [ ] REST API endpoint
-- [ ] Docker compose for one-command deploy
-
----
-
-## License
-
+- **Chunk Overlapping:** Mitigates the risk of severing critical context across token boundaries. tunable from 0-500 tokens in the app.
+- **MMR Retrieval:** Maximal Marginal Relevance ensures the model doesn't return 5 identical sentences, balancing mathematical similarity with semantic diversity.
+- **SQLite Performance Tracking:** A local `experiments.db` maps every single query alongside the algorithmic hyperparameters used at that specific execution instance stringing together end-to-end DS observability. 
