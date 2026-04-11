@@ -12,3 +12,5 @@ tiktoken>=0.6.0
 huggingface-hub>=0.21.4
 requests>=2.31.0
 sentence-transformers
+pandas
+plotly
